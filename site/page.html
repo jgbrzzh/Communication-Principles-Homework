@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通信原理第 1–7 章标记习题，逐题推导、波形和解题流程。">
+  <meta name="theme-color" content="#143c49">
+  <title>通信原理 · 作业精讲</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {svg: {fontCache: "local"}, options: {enableMenu: false}};
+  </script>
+  <script defer src="assets/mathjax/mml-svg.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#reading">跳到正文</a>
+  <header class="cover">
+    <div class="shell">
+      <p class="eyebrow">通信原理</p>
+      <h1>作业精讲</h1>
+      <p class="edition">第 1–7 章 · 25 道勾选与星标习题</p>
+      <nav aria-label="常用入口" class="header-links">
+        <a href="#overview">按题号找题</a>
+        <a href="#methods">解题流程</a>
+        <a href="handout.pdf">打印版 PDF</a>
+      </nav>
+    </div>
+  </header>
+  <div class="shell layout">
+    <aside>
+      <details class="contents" open>
+        <summary>章节与题号</summary>
+        <nav aria-label="章节与题号">
+          $table-of-contents$
+        </nav>
+      </details>
+    </aside>
+    <main id="reading" tabindex="-1">
+      <div class="reading-tools">
+        <button type="button" id="answers" hidden>展开全部解答</button>
+      </div>
+      $body$
+    </main>
+  </div>
+  <footer class="shell"><a href="#top">回到顶部</a></footer>
+  <script>
+    const solutions = [...document.querySelectorAll(".solution")].map(content => {
+      const detail = document.createElement("details");
+      detail.className = "answer";
+      const summary = document.createElement("summary");
+      summary.textContent = "查看解答";
+      content.before(detail);
+      detail.append(summary, content);
+      return detail;
+    });
+    if (solutions.length) {
+      const toggle = document.getElementById("answers");
+      const update = () => {
+        toggle.textContent = solutions.every(answer => answer.open)
+          ? "收起全部解答" : "展开全部解答";
+      };
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const open = !solutions.every(answer => answer.open);
+        for (const answer of solutions) answer.open = open;
+        update();
+      });
+      for (const answer of solutions) answer.addEventListener("toggle", update);
+      let printState;
+      window.addEventListener("beforeprint", () => {
+        printState ??= solutions.map(answer => answer.open);
+        for (const answer of solutions) answer.open = true;
+      });
+      window.addEventListener("afterprint", () => {
+        if (!printState) return;
+        solutions.forEach((answer, index) => { answer.open = printState[index]; });
+        printState = undefined;
+      });
+    }
+  </script>
+</body>
+</html>

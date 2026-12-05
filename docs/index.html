@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通信原理第 1–7 章标记习题，逐题推导、波形和解题流程。">
+  <meta name="theme-color" content="#143c49">
+  <title>通信原理 · 作业精讲</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {svg: {fontCache: "local"}, options: {enableMenu: false}};
+  </script>
+  <script defer src="assets/mathjax/mml-svg.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#reading">跳到正文</a>
+  <header class="cover">
+    <div class="shell">
+      <p class="eyebrow">通信原理</p>
+      <h1>作业精讲</h1>
+      <p class="edition">第 1–7 章 · 25 道勾选与星标习题</p>
+      <nav aria-label="常用入口" class="header-links">
+        <a href="#overview">按题号找题</a>
+        <a href="#methods">解题流程</a>
+        <a href="handout.pdf">打印版 PDF</a>
+      </nav>
+    </div>
+  </header>
+  <div class="shell layout">
+    <aside>
+      <details class="contents" open>
+        <summary>章节与题号</summary>
+        <nav aria-label="章节与题号">
+          <ul>
+          <li><a href="#overview" id="toc-overview">学习路线</a></li>
+          <li><a href="#chapter-1" id="toc-chapter-1">第 1 章　绪论</a>
+          <ul>
+          <li><a href="#q1-7" id="toc-q1-7">1-7　五符号信源的平均信息量
+          ✓</a></li>
+          <li><a href="#q1-8" id="toc-q1-8">1-8　四进制系统的误码率
+          ✓</a></li>
+          </ul></li>
+          <li><a href="#chapter-2" id="toc-chapter-2">第 2
+          章　确知信号</a></li>
+          <li><a href="#chapter-3" id="toc-chapter-3">第 3
+          章　随机过程</a>
+          <ul>
+          <li><a href="#q3-2" id="toc-q3-2">3-2　离散随机相位 ✓</a></li>
+          <li><a href="#q3-6"
+          id="toc-q3-6">3-6　三角相关函数乘随机相位载波 ✓</a></li>
+          <li><a href="#q3-8" id="toc-q3-8">3-8　白噪声通过理想带通
+          ✓</a></li>
+          <li><a href="#q3-9" id="toc-q3-9">3-9　白噪声通过 RC 低通
+          ✓</a></li>
+          <li><a href="#q3-12" id="toc-q3-12">3-12　延时相加再微分
+          ✓</a></li>
+          </ul></li>
+          <li><a href="#chapter-4" id="toc-chapter-4">第 4 章　信道</a>
+          <ul>
+          <li><a href="#q4-6" id="toc-q4-6">4-6　四元信道的互信息与容量
+          ✓</a></li>
+          <li><a href="#q4-7"
+          id="toc-q4-7">4-7　四元符号与二进制码组的时间 ✓</a></li>
+          <li><a href="#q4-8" id="toc-q4-8">4-8　数字照片的最短传输时间
+          ✓</a></li>
+          </ul></li>
+          <li><a href="#chapter-5" id="toc-chapter-5">第 5
+          章　模拟调制</a>
+          <ul>
+          <li><a href="#q5-8" id="toc-q5-8">5-8　DSB 相干接收机
+          ✓</a></li>
+          <li><a href="#q5-15" id="toc-q5-15">5-15　从瞬时频率还原 FM
+          ✓</a></li>
+          <li><a href="#q5-16" id="toc-q5-16">5-16　同输出信噪比下比较
+          AM 和 FM ✓</a></li>
+          <li><a href="#q5-17" id="toc-q5-17">5-17　两级下边带频分复用
+          ✓</a></li>
+          </ul></li>
+          <li><a href="#chapter-6" id="toc-chapter-6">第 6
+          章　数字基带传输</a>
+          <ul>
+          <li><a href="#q6-7" id="toc-q6-7">6-7　逐位画 AMI 和 HDB₃
+          ✓</a></li>
+          <li><a href="#q6-11" id="toc-q6-11">6-11　四种频响能否做到零
+          ISI ✓</a></li>
+          <li><a href="#q6-12" id="toc-q6-12">6-12　从三种传输特性选一个
+          ☆</a></li>
+          <li><a href="#q6-14" id="toc-q6-14">6-14　升余弦、四电平和降速
+          ✓</a></li>
+          <li><a href="#q6-17"
+          id="toc-q6-17">6-17　单极性基带信号的高斯判决 ✓</a></li>
+          <li><a href="#q6-24" id="toc-q6-24">6-24　三抽头迫零均衡
+          ✓</a></li>
+          </ul></li>
+          <li><a href="#chapter-7" id="toc-chapter-7">第 7
+          章　数字带通传输</a>
+          <ul>
+          <li><a href="#q7-2" id="toc-q7-2">7-2　2FSK 波形、频谱和解调
+          ☆</a></li>
+          <li><a href="#q7-4" id="toc-q7-4">7-4　2PSK
+          调制、相干解调与不等概功率谱 ✓ ☆</a></li>
+          <li><a href="#q7-5" id="toc-q7-5">7-5　2DPSK 的边界相位 ✓
+          ☆</a></li>
+          <li><a href="#q7-9"
+          id="toc-q7-9">7-9　七种二进制接收组合的误码率 ✓ ☆</a></li>
+          <li><a href="#q7-12"
+          id="toc-q7-12">7-12　先扣信道损耗再算误码率 ☆</a></li>
+          </ul></li>
+          <li><a href="#methods" id="toc-methods">解题流程速查</a></li>
+          </ul>
+        </nav>
+      </details>
+    </aside>
+    <main id="reading" tabindex="-1">
+      <div class="reading-tools">
+        <button type="button" id="answers" hidden>展开全部解答</button>
+      </div>
+      <section id="overview" class="level2">
+      <h2>学习路线</h2>
+      <p>先按题号读题，想好第一步再展开解答。复习时可以沿着「信息量 →
+      随机噪声 → 信道 →
+      调制与判决」走一遍，最后用下表回查易混的题型。</p>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>章节</th>
+      <th>下笔前先做什么</th>
+      <th>逐题入口</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><a href="#chapter-1">1 绪论</a></td>
+      <td>区分 bit/s、Baud 和单个符号的平均信息量</td>
+      <td><a href="#q1-7">✓ 1-7</a> · <a href="#q1-8">✓ 1-8</a></td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-2">2 确知信号</a></td>
+      <td>回看矩形脉冲的频谱和乘载波后的搬移</td>
+      <td>本章习题未见标记</td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-3">3 随机过程</a></td>
+      <td>先认出题给的是分布、自相关还是功率谱，再选路线</td>
+      <td><a href="#q3-2">✓ 3-2</a> · <a href="#q3-6">✓ 3-6</a> · <a
+      href="#q3-8">✓ 3-8</a> · <a href="#q3-9">✓ 3-9</a> · <a
+      href="#q3-12">✓ 3-12</a></td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-4">4 信道</a></td>
+      <td>核对条件概率方向和每次信道使用的时长</td>
+      <td><a href="#q4-6">✓ 4-6</a> · <a href="#q4-7">✓ 4-7</a> · <a
+      href="#q4-8">✓ 4-8</a></td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-5">5 模拟调制</a></td>
+      <td>用带宽、功率或相位中的已知量确定第一式</td>
+      <td><a href="#q5-8">✓ 5-8</a> · <a href="#q5-15">✓ 5-15</a> · <a
+      href="#q5-16">✓ 5-16</a> · <a href="#q5-17">✓ 5-17</a></td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-6">6 数字基带</a></td>
+      <td>用目标波特率定折叠间隔，用抽样距离定误码率</td>
+      <td><a href="#q6-7">✓ 6-7</a> · <a href="#q6-11">✓ 6-11</a> · <a
+      href="#q6-12">☆ 6-12</a> · <a href="#q6-14">✓ 6-14</a> · <a
+      href="#q6-17">✓ 6-17</a> · <a href="#q6-24">✓ 6-24</a></td>
+      </tr>
+      <tr>
+      <td><a href="#chapter-7">7 数字带通</a></td>
+      <td>先数一格的周期与相位，再按接收方式选误码率</td>
+      <td><a href="#q7-2">☆ 7-2</a> · <a href="#q7-4">✓ ☆ 7-4</a> · <a
+      href="#q7-5">✓ ☆ 7-5</a> · <a href="#q7-9">✓ ☆ 7-9</a> · <a
+      href="#q7-12">☆ 7-12</a></td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>标记依据</strong>　✓ 和 ☆
+      对应扫描上的勾和五角星。同一道题有两个标记时只收一份。共 25
+      道习题，其中 6 道带五角星。第 8 章起随课堂进度补充。</p>
+      </section>
+      <section id="chapter-1" class="level2">
+      <h2>第 1 章　绪论</h2>
+      <p>每个信源符号平均带来
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+      bit。先认清「符号速率」指的是信源产出还是信道码元，再决定怎样与时间相乘。</p>
+      <section id="q1-7" class="level3">
+      <h3>1-7　五符号信源的平均信息量 ✓</h3>
+      <p><strong>题目</strong>　独立信源有
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi><mo>,</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">A,B,C,D,E</annotation></semantics></math>
+      五个符号，概率依次为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>16</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/4,1/8,1/8,3/16,5/16</annotation></semantics></math>。每秒发送
+      1000 个符号。求 (1) 平均信息量，(2) 1 h 传送的平均信息量，(3)
+      改为等概时 1 h 的信息量。</p>
+      <div class="solution">
+      <p>先算单个符号带来的信息
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><msub><mo>log</mo><mn>2</mn></msub><mi>p</mi></mrow><annotation encoding="application/x-tex">-\log_2p</annotation></semantics></math>，再用概率加权。独立符号的信息量可相加。</p>
+      <ol type="1">
+      <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo form="prefix">−</mo><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mo>log</mo><mn>2</mn></msub><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>2.2272170015</mn></mrow><annotation encoding="application/x-tex">H=-\sum p_i\log_2p_i=2.2272170015</annotation></semantics></math>
+      bit/符号。其中前三个符号合计
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mn>3</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">1/4\times2+2(1/8)\times3=1.25</annotation></semantics></math>
+      bit。</li>
+      <li>一小时共
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>×</mo><mn>3600</mn><mo>=</mo><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">1000\times3600=3.6\times10^6</annotation></semantics></math>
+      个符号，平均信息量
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.6</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mi>H</mi><mo>≈</mo><mn>8.01798</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">3.6\times10^6H\approx8.01798\times10^6</annotation></semantics></math>
+      bit。</li>
+      <li>等概后每个符号的信息量都是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>log</mo><mn>25</mn></msub><annotation encoding="application/x-tex">\log_25</annotation></semantics></math>，一小时共约
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.35894</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">8.35894\times10^6</annotation></semantics></math>
+      bit。</li>
+      </ol>
+      <p><strong>巧算</strong>　把概率写成
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>i</mi></msub><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">k_i/16</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k=(4,2,2,3,5)</annotation></semantics></math>。直接用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>4</mn><mo>−</mo><mo>∑</mo><msub><mi>k</mi><mi>i</mi></msub><msub><mo>log</mo><mn>2</mn></msub><msub><mi>k</mi><mi>i</mi></msub><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">H=4-\sum k_i\log_2k_i/16</annotation></semantics></math>。两次计算还可用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≤</mo><msub><mo>log</mo><mn>25</mn></msub></mrow><annotation encoding="application/x-tex">H\le \log_25</annotation></semantics></math>
+      复核。</p>
+      </div>
+      </section>
+      <section id="q1-8" class="level3">
+      <h3>1-8　四进制系统的误码率 ✓</h3>
+      <p><strong>题目</strong>　某四进制数字传输系统的信息速率为 2400
+      bit/s，0.5 h 收到 216 个错误码元。求误码率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>e</mi></msub><annotation encoding="application/x-tex">P_e</annotation></semantics></math>。</p>
+      <div class="solution">
+      <p>按本题的四进制固定二位映射，每码元表示
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>24</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\log_24=2</annotation></semantics></math>
+      bit，因此
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>2400</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">R_B=2400/2=1200</annotation></semantics></math>
+      Baud。半小时共
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1200</mn><mo>×</mo><mn>1800</mn><mo>=</mo><mn>2.16</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">1200\times1800=2.16\times10^6</annotation></semantics></math>
+      个码元。</p>
+      <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mfrac><mn>216</mn><mrow><mn>2.16</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      P_e=\frac{216}{2.16\times10^6}=10^{-4}.
+      </annotation></semantics></math></p>
+      <p><strong>另一条路线</strong>　先算半小时共传
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.32</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">4.32\times10^6</annotation></semantics></math>
+      bit，再折成
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.16</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">2.16\times10^6</annotation></semantics></math>
+      个四进制码元。若另问误比特率，每个错码元可能错一位或两位，从现有数据只能给出
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup><mo>≤</mo><msub><mi>P</mi><mi>b</mi></msub><mo>≤</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-5}\le P_b\le10^{-4}</annotation></semantics></math>。</p>
+      </div>
+      </section>
+      </section>
+      <section id="chapter-2" class="level2">
+      <h2>第 2 章　确知信号</h2>
+      <p>《1-5作业.pdf》第 3–4 页（教材第 34–35 页）里的第 2 章习题 2-1
+      至 2-9 均无 ✓ 或 ☆。后续收到新的标记页后，可按题号增补。</p>
+      <p>第 3、5、7 章作业会用到两个变换。令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mathrm{Sa}(x)=\sin(x)/x</annotation></semantics></math>，宽度
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>、中心在零点的单位矩形脉冲的频谱为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T\mathrm{Sa}(\pi fT)</annotation></semantics></math>。乘上
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(2\pi f_ct)</annotation></semantics></math>
+      时，振幅频谱分成左右两份，各乘
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>，分别移到
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msub><mi>f</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\pm f_c</annotation></semantics></math>。做
+      <a href="#q3-6">3-6</a> 和 <a href="#q7-4">7-4</a>
+      的功率谱时，检查相应搬移系数为何是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>。</p>
+      </section>
+      <section id="chapter-3" class="level2">
+      <h2>第 3 章　随机过程</h2>
+      <p>指定时刻、离散随机参数用枚举。遇到连续频带和滤波器，先算功率谱，再由反变换求相关函数。零均值高斯噪声通过线性系统，输出的一维分布由输出方差确定。</p>
+      <section id="q3-2" class="level3">
+      <h3>3-2　离散随机相位 ✓</h3>
+      <p><strong>题目</strong>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\xi(t)=2\cos(2\pi t+\theta)</annotation></semantics></math>，其中
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P(\theta=0)=P(\theta=\pi/2)=1/2</annotation></semantics></math>。求
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">E[\xi(1)]</annotation></semantics></math>
+      和
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>ξ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_\xi(0,1)</annotation></semantics></math>。</p>
+      <div class="solution">
+      <p>在两种相位下分别代入。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta=0</annotation></semantics></math>
+      时
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\xi(0)=\xi(1)=2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\theta=\pi/2</annotation></semantics></math>
+      时两者均为 0。于是
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>0</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>ξ</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn><mo>+</mo><mn>0</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      E[\xi(1)]=\frac{2+0}{2}=1,\qquad
+      R_\xi(0,1)=E[\xi(0)\xi(1)]=\frac{4+0}{2}=2.
+      </annotation></semantics></math></p>
+      <p><strong>巧解与检查</strong>　两时刻相隔一个周期，对每条样本都有
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\xi(1)=\xi(0)</annotation></semantics></math>，相关直接变成二阶矩。一般均值为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(2\pi t)-\sin(2\pi t)</annotation></semantics></math>，随时间变化。</p>
+      </div>
+      </section>
+      <section id="q3-6" class="level3">
+      <h3>3-6　三角相关函数乘随机相位载波 ✓</h3>
+      <p><strong>题目</strong>　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(t)=m(t)\cos(\omega_ct+\theta)</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m(t)</annotation></semantics></math>
+      广义平稳，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_m(\tau)=\max(1-|\tau|,0)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+      在
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2\pi]</annotation></semantics></math>
+      均匀分布且与
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m(t)</annotation></semantics></math>
+      独立。证明
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(t)</annotation></semantics></math>
+      广义平稳，求自相关并画图，求功率谱密度及平均功率。</p>
+      <div class="solution">
+      <p>独立性与均匀相位使
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[z(t)]=0</annotation></semantics></math>。把两个余弦相乘，和频项含
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">2\theta</annotation></semantics></math>，平均为
+      0，差频项与
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+      无关。因此
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      R_z(\tau)=\tfrac12\max(1-|\tau|,0)\cos(\omega_c\tau).
+      </annotation></semantics></math>
+      均值恒为零、相关只依赖时差，所以广义平稳。波形是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm(1-|\tau|)/2</annotation></semantics></math>
+      之间的余弦片段，在
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\tau|\ge1</annotation></semantics></math>
+      为零。图中载频仅用来示意。</p>
+      <figure>
+      <img src="assets/3-6.png"
+      alt="3-6 自相关示意图，中心高度 1/2，左右在时延 ±1 截断" />
+      <figcaption aria-hidden="true">3-6 自相关示意图，中心高度
+      1/2，左右在时延 ±1 截断</figcaption>
+      </figure>
+      <p>令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_c=\omega_c/(2\pi)</annotation></semantics></math>。单位三角形可写成两个单位矩形的卷积，故
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_m(f)=\mathrm{Sa}^2(\pi f)</annotation></semantics></math>。对
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>z</mi></msub><annotation encoding="application/x-tex">R_z</annotation></semantics></math>
+      作傅里叶变换得
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>z</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>=</mo><msub><mi>R</mi><mi>z</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      P_z(f)=\tfrac14\left[\mathrm{Sa}^2(\pi(f-f_c))+\mathrm{Sa}^2(\pi(f+f_c))\right],
+      \qquad P=R_z(0)=\tfrac12.
+      </annotation></semantics></math>
+      <strong>复核</strong>　两个平移谱各贡献原功率的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>，加起来正好是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>。</p>
+      </div>
+      </section>
+      <section id="q3-8" class="level3">
+      <h3>3-8　白噪声通过理想带通 ✓</h3>
+      <p><strong>题目</strong>　中心频率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>c</mi></msub><annotation encoding="application/x-tex">f_c</annotation></semantics></math>、带宽
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+      的单位增益理想带通，输入为零均值高斯白噪声，双边 PSD 为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n_0/2</annotation></semantics></math>。求输出自相关、平均功率和一维概率密度。</p>
+      <figure>
+      <img src="assets/p3-1.png"
+      alt="图 P3-1，正频带中心为 fc，负频带镜像，每段宽度都是 B" />
+      <figcaption aria-hidden="true">图 P3-1，正频带中心为
+      fc，负频带镜像，每段宽度都是 B</figcaption>
+      </figure>
+      <div class="solution">
+      <p>正频通带为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>f</mi><mi>c</mi></msub><mo>−</mo><mi>B</mi><mi>/</mi><mn>2</mn><mo>,</mo><msub><mi>f</mi><mi>c</mi></msub><mo>+</mo><mi>B</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[f_c-B/2,f_c+B/2]</annotation></semantics></math>，负频镜像。双边
+      PSD 每段高度
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n_0/2</annotation></semantics></math>。将两段各平移到零频再积分，有
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>B</mi><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      R_o(\tau)=n_0B\,\mathrm{Sa}(\pi B\tau)\cos(2\pi f_c\tau).
+      </annotation></semantics></math> 用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_o(0)</annotation></semantics></math>
+      或直接算两个矩形的面积，均得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>o</mi></msub><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi></mrow><annotation encoding="application/x-tex">P_o=n_0B</annotation></semantics></math>。输出均值仍为零，故方差等于功率。一维密度是
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo form="prefix">−</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><msqrt><mrow><mn>2</mn><mi>π</mi><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi></mrow></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      p_o(u)=\frac{\exp[-u^2/(2n_0B)]}{\sqrt{2\pi n_0B}}.
+      </annotation></semantics></math></p>
+      </div>
+      </section>
+      <section id="q3-9" class="level3">
+      <h3>3-9　白噪声通过 RC 低通 ✓</h3>
+      <p><strong>题目</strong>　输入为零均值、双边 PSD 为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n_0/2</annotation></semantics></math>
+      的高斯白噪声。通过图 P3-2 所示 RC
+      低通，求输出的功率谱密度、自相关函数和一维概率密度。</p>
+      <figure>
+      <img src="assets/p3-2.png"
+      alt="图 P3-2，串联电阻，电容接地，输出取电容两端" />
+      <figcaption aria-hidden="true">图
+      P3-2，串联电阻，电容接地，输出取电容两端</figcaption>
+      </figure>
+      <div class="solution">
+      <p>由分压
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mi>R</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(f)=1/(1+j2\pi fRC)</annotation></semantics></math>。乘
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">|H(f)|^2</annotation></semantics></math>
+      再作傅里叶反变换，有
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>R</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msub><mi>n</mi><mn>0</mn></msub><mrow><mn>4</mn><mi>R</mi><mi>C</mi></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      P_o(f)=\frac{n_0/2}{1+(2\pi fRC)^2},\qquad
+      R_o(\tau)=\frac{n_0}{4RC}e^{-|\tau|/(RC)}.
+      </annotation></semantics></math>
+      输出仍为零均值高斯，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>o</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>R</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_o^2=n_0/(4RC)</annotation></semantics></math>，密度
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msubsup><mi>σ</mi><mi>o</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mi>/</mi><msqrt><mrow><mn>2</mn><mi>π</mi><msubsup><mi>σ</mi><mi>o</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">p_o(u)=e^{-u^2/(2\sigma_o^2)}/\sqrt{2\pi\sigma_o^2}</annotation></semantics></math>。</p>
+      <p><strong>时域解法</strong>　令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">a=RC</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>t</mi><mi>/</mi><mi>a</mi></mrow></msup><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">h(t)=e^{-t/a}u(t)/a</annotation></semantics></math>。利用白噪声的相关冲激，得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∫</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>τ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">R_o(\tau)=(n_0/2)\int h(v)h(v+|\tau|)\,dv</annotation></semantics></math>。将积分限取
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v\ge0</annotation></semantics></math>，即可得到同一指数式。</p>
+      </div>
+      </section>
+      <section id="q3-12" class="level3">
+      <h3>3-12　延时相加再微分 ✓</h3>
+      <p><strong>题目</strong>　平稳过程
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X(t)</annotation></semantics></math>
+      的功率谱密度为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_x(f)</annotation></semantics></math>。按图
+      P3-4 将原信号与延时
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+      的信号相加，再作微分。判断输出
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y(t)</annotation></semantics></math>
+      的平稳性，并求其功率谱密度。</p>
+      <figure>
+      <img src="assets/p3-4.png"
+      alt="图 P3-4，直通与延时支路相加，再进入微分器" />
+      <figcaption aria-hidden="true">图
+      P3-4，直通与延时支路相加，再进入微分器</figcaption>
+      </figure>
+      <div class="solution">
+      <p>相加对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1+e^{-j2\pi fT}</annotation></semantics></math>，微分对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">j2\pi f</annotation></semantics></math>。利用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>j</mi><mn>2</mn><mi>x</mi></mrow></msup><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>j</mi><mi>x</mi></mrow></msup><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1+e^{-j2x}=2e^{-jx}\cos x</annotation></semantics></math>，
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>16</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>f</mi><mn>2</mn></msup><msup><mo>cos</mo><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>P</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      P_y(f)=16\pi^2 f^2\cos^2(\pi fT)\,P_x(f).
+      </annotation></semantics></math></p>
+      <p>若
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msub><mi>P</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>f</mi><mo>&lt;</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">\int |H(f)|^2P_x(f)\,df&lt;\infty</annotation></semantics></math>，均方输出存在并保持广义平稳，输出均值为零。原题的理想微分器会放大高频，因此这个二阶矩条件有意义。</p>
+      <p><strong>时域复核</strong>　对
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U(t)=X(t)+X(t-T)</annotation></semantics></math>
+      展开得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>U</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>R</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>R</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>R</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_U(\tau)=2R_x(\tau)+R_x(\tau+T)+R_x(\tau-T)</annotation></semantics></math>。在可作均方微分时
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>Y</mi></msub><mo>=</mo><mo form="prefix">−</mo><msub><mi>R</mi><mi>U</mi></msub><mi>″</mi></mrow><annotation encoding="application/x-tex">R_Y=-R_U&#39;&#39;</annotation></semantics></math>，变到频域再次得到乘子。令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>
+      时简化为对
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>X</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2X(t)</annotation></semantics></math>
+      微分。</p>
+      </div>
+      </section>
+      </section>
+      <section id="chapter-4" class="level2">
+      <h2>第 4 章　信道</h2>
+      <p>做离散信道题先标出条件概率方向。给定输入时可求互信息，求容量要固定正向信道后对输入分布取最大。连续高斯信道则直接使用香农公式。</p>
+      <section id="q4-6" class="level3">
+      <h3>4-6　四元信道的互信息与容量 ✓</h3>
+      <p><strong>题目</strong>　信源为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">A,B,C,D</annotation></semantics></math>，独立出现，概率依次为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>16</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/4,1/4,3/16,5/16</annotation></semantics></math>。正确项为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1021</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">1021/1024</annotation></semantics></math>，印刷的错误项后验概率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(x_i\mid y_j)</annotation></semantics></math>
+      均为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">1/1024</annotation></semantics></math>。求每符号的信道容量。</p>
+      <div class="solution">
+      <p>按印刷的后验表，每个接收符号对应的后验概率都是一项
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1021</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">1021/1024</annotation></semantics></math>
+      加三项
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">1/1024</annotation></semantics></math>。因此
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo form="prefix">−</mo><mfrac displaystyle="false"><mn>1021</mn><mn>1024</mn></mfrac><msub><mo>log</mo><mn>2</mn></msub><mfrac displaystyle="false"><mn>1021</mn><mn>1024</mn></mfrac><mo>−</mo><mn>3</mn><mfrac displaystyle="false"><mn>1</mn><mn>1024</mn></mfrac><msub><mo>log</mo><mn>2</mn></msub><mfrac displaystyle="false"><mn>1</mn><mn>1024</mn></mfrac><mo>=</mo><mn>0.0335173232</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      H(X|Y)=-\tfrac{1021}{1024}\log_2\tfrac{1021}{1024}
+                -3\tfrac{1}{1024}\log_2\tfrac{1}{1024}
+             =0.0335173232.
+      </annotation></semantics></math>
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.9772170015</mn></mrow><annotation encoding="application/x-tex">H(X)=1.9772170015</annotation></semantics></math>，所以题给输入下的互信息为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>;</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.9436996783</mn></mrow><annotation encoding="application/x-tex">I(X;Y)=1.9436996783</annotation></semantics></math>
+      bit/符号。也可令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">p=3/1024</annotation></semantics></math>，把条件熵写成「是否出错」的二元熵加「出错后从三项中选」的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><msub><mo>log</mo><mn>23</mn></msub></mrow><annotation encoding="application/x-tex">p\log_23</annotation></semantics></math>。</p>
+      <p>若严格按容量定义，先由全概率公式求
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mi>/</mi><mn>1024</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1020</mn><mi>/</mi><mn>1024</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(y_i)=[P(x_i)-1/1024]/(1020/1024)</annotation></semantics></math>，再用贝叶斯公式构造固定的正向矩阵
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_{ij}=P(x_i|y_j)P(y_j)/P(x_i)</annotation></semantics></math>。最大化
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐮</mi><mi>W</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mo>,</mo><mo>:</mo></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\mathbf u W)-\sum_i u_iH(W_{i,:})</annotation></semantics></math>，得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≈</mo><mn>1.965382332</mn></mrow><annotation encoding="application/x-tex">C\approx1.965382332</annotation></semantics></math>
+      bit/符号。计算时也可用容量最优条件核对：最优输入全部为正，四行相对于输出分布的
+      KL 散度相等。</p>
+      <p>若课堂把题意理解为<strong>正向</strong>四元对称信道，则等概输入最优，该模型的容量为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>0.0335173232</mn><mo>≈</mo><mn>1.966482677</mn></mrow><annotation encoding="application/x-tex">2-0.0335173232\approx1.966482677</annotation></semantics></math>
+      bit/符号。作答时写清条件方向和所求量。作业页本身没有教师答案。</p>
+      </div>
+      </section>
+      <section id="q4-7" class="level3">
+      <h3>4-7　四元符号与二进制码组的时间 ✓</h3>
+      <p><strong>题目</strong>　把 <a href="#q4-6">4-6</a>
+      的四个符号分别用 00、01、10、11 表示，每个二进制码元的脉冲宽度为
+      0.5 ms。把上一题的容量换算成 bit/s。</p>
+      <div class="solution">
+      <p>一组占
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2\times0.5=1</annotation></semantics></math>
+      ms，每秒使用四元信道 1000 次。上一题以 bit/符号计的量乘 1000
+      后得到：</p>
+      <table>
+      <thead>
+      <tr>
+      <th>采用的量</th>
+      <th style="text-align: right;">换算结果</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>题给输入分布的互信息率</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1943.699678</mn><annotation encoding="application/x-tex">1943.699678</annotation></semantics></math>
+      bit/s</td>
+      </tr>
+      <tr>
+      <td>由印刷后验表恢复信道后的严格容量</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1965.382332</mn><annotation encoding="application/x-tex">1965.382332</annotation></semantics></math>
+      bit/s</td>
+      </tr>
+      <tr>
+      <td>按正向四元对称信道解释的容量</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1966.482677</mn><annotation encoding="application/x-tex">1966.482677</annotation></semantics></math>
+      bit/s</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>复核</strong>　也可先得 2000
+      个二进制码元/秒，再除以每个四元码组的两位。四元信道用一次所占的时间为
+      1 ms。</p>
+      </div>
+      </section>
+      <section id="q4-8" class="level3">
+      <h3>4-8　数字照片的最短传输时间 ✓</h3>
+      <p><strong>题目</strong>　照片有 400 万个像素，每个像素有 16
+      个亮度级。信道带宽为 3 kHz，信号噪声功率比为 20
+      dB，求大约需传多久。</p>
+      <div class="solution">
+      <p>按每像素固定
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>216</mn></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\log_216=4</annotation></semantics></math>
+      bit，不计压缩与协议开销，共
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">1.6\times10^7</annotation></semantics></math>
+      bit。线性信噪比为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mn>20</mn><mi>/</mi><mn>10</mn></mrow></msup><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">10^{20/10}=100</annotation></semantics></math>，故
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>3000</mn><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>19974.63</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>t</mi><mo>min</mo></msub><mo>≈</mo><mfrac><mrow><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup></mrow><mn>19974.63</mn></mfrac><mo>=</mo><mn>801.02</mn><mspace width="0.222em"></mspace><mi mathvariant="normal">s</mi><mo>≈</mo><mn>13.35</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+      C=3000\log_2(1+100)\approx19974.63\ \mathrm{bit/s},\qquad
+      t_{\min}\approx\frac{1.6\times10^7}{19974.63}=801.02\ \mathrm s\approx13.35\ \mathrm{min}.
+      </annotation></semantics></math>
+      这是香农极限下的时间下界。<strong>巧算</strong>　先用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mn>4</mn><mo>≈</mo><mn>4993.66</mn></mrow><annotation encoding="application/x-tex">C/4\approx4993.66</annotation></semantics></math>
+      像素/s，再用像素总数相除。</p>
+      </div>
+      </section>
+      </section>
+      <section id="chapter-5" class="level2">
+      <h2>第 5 章　模拟调制</h2>
+      <p>DSB 题先确定接收滤波器和双边噪声面积。FM
+      题从瞬时频率积分回总相位。频分复用题用区间算术逐级检查带边。</p>
+      <section id="q5-8" class="level3">
+      <h3>5-8　DSB 相干接收机 ✓</h3>
+      <p><strong>题目</strong>　信道的双边白噪声 PSD 为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">0.5\times10^{-11}</annotation></semantics></math>
+      W/Hz。传送抑制载波 DSB，消息限带 5 kHz，载频 100 kHz，发射功率 60
+      dBm，信道损耗 70 dB。求 (1) 解调器前理想带通的中心和带宽，(2)
+      输入信噪比，(3) 输出信噪比，(4) 输出噪声 PSD。</p>
+      <div class="solution">
+      <ol type="1">
+      <li>正频通带
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>95</mn><annotation encoding="application/x-tex">95</annotation></semantics></math>–<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>105</mn><annotation encoding="application/x-tex">105</annotation></semantics></math>
+      kHz，中心
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+      kHz，带宽
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+      kHz。负频另有镜像。</li>
+      <li>接收功率为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>−</mo><mn>70</mn><mo>=</mo><mo form="prefix">−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">60-70=-10</annotation></semantics></math>
+      dBm，即
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>
+      W。两段噪声面积为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>10</mn><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>11</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2(10^4)(0.5\times10^{-11})=10^{-7}</annotation></semantics></math>
+      W。输入信噪比 1000，即 30 dB。</li>
+      <li>DSB 理想相干解调的制度增益
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">G=2</annotation></semantics></math>，所以输出信噪比
+      2000，约 33.01 dB。</li>
+      <li>用单位幅度
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(2\pi f_ct)</annotation></semantics></math>
+      作本振，低通内有两份搬来的噪声，每份 PSD 乘
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>。故
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>o</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_{n,o}(f)=2.5\times10^{-12}</annotation></semantics></math>
+      W/Hz（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|f|\le5</annotation></semantics></math>
+      kHz），其余为 0。若本振幅度取 2，输出噪声 PSD 和信号功率都乘
+      4。</li>
+      </ol>
+      <p><strong>复核</strong>　单位本振下，信号功率由
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>
+      W 变为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5\times10^{-5}</annotation></semantics></math>
+      W，输出噪声面积为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.5\times10^{-8}</annotation></semantics></math>
+      W。二者相除仍为 2000。</p>
+      </div>
+      </section>
+      <section id="q5-15" class="level3">
+      <h3>5-15　从瞬时频率还原 FM ✓</h3>
+      <p><strong>题目</strong>　FM 波峰值振幅 10 V，瞬时频率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>10</mn><mn>6</mn></msup><mo>+</mo><msup><mn>10</mn><mn>4</mn></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mn>10</mn><mn>3</mn></msup><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_i(t)=10^6+10^4\cos(2\pi10^3t)</annotation></semantics></math>
+      Hz。求 (1) 表达式，(2) 最大频偏、指数与频带宽度，(3)
+      调制频率提高到 2 kHz 时调频波振幅、指数与带宽的变化，(4)
+      若峰值频偏加倍，消息幅度应怎样变。</p>
+      <div class="solution">
+      <ol type="1">
+      <li>将
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\pi f_i(t)</annotation></semantics></math>
+      对时间积分得总相位。令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>π</mi><msup><mn>10</mn><mn>6</mn></msup><mi>t</mi><mo>+</mo><mn>10</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msup><mn>10</mn><mn>3</mn></msup><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>θ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi(t)=2\pi10^6t+10\sin(2\pi10^3t)+\theta_0</annotation></semantics></math>，波形为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn><mo>cos</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(t)=10\cos\phi(t)</annotation></semantics></math>
+      V。</li>
+      <li>最大频偏
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\Delta f=10</annotation></semantics></math>
+      kHz，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>f</mi></msub><mo>=</mo><mi>Δ</mi><mi>f</mi><mi>/</mi><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">m_f=\Delta f/f_m=10</annotation></semantics></math>，卡森带宽
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≈</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">B\approx2(\Delta f+f_m)=22</annotation></semantics></math>
+      kHz。</li>
+      <li>调制器灵敏度和消息幅度保持时，频偏仍是 10 kHz，振幅仍是 10
+      V。指数变为 5，带宽约为 24 kHz。</li>
+      <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Delta f</annotation></semantics></math>
+      与消息幅度正比，灵敏度固定时消息幅度加倍。</li>
+      </ol>
+      <p><strong>复核</strong>　对答案里的相位求导，再除以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>，两项应准确还原题面的
+      Hz 值。</p>
+      </div>
+      </section>
+      <section id="q5-16" class="level3">
+      <h3>5-16　同输出信噪比下比较 AM 和 FM ✓</h3>
+      <p><strong>题目</strong>　调制信号为 8 MHz 单音余弦。信道噪声单边
+      PSD
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n_0=5\times10^{-15}</annotation></semantics></math>
+      W/Hz，损耗 60 dB，要求输出信噪比 40 dB。分别求 100% AM
+      和调频指数为 5 的 FM 的带宽、发射功率。</p>
+      <div class="solution">
+      <p>按单音、高信噪比、理想接收模型，发射功率等于接收功率乘
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>。输出目标为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>4</mn></msup><annotation encoding="application/x-tex">10^4</annotation></semantics></math>。用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><msup><mn>10</mn><mn>4</mn></msup><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi><mi>/</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">S_i=10^4n_0B/G</annotation></semantics></math>
+      统一反推。</p>
+      <table>
+      <colgroup>
+      <col style="width: 15%" />
+      <col style="width: 21%" />
+      <col style="width: 21%" />
+      <col style="width: 21%" />
+      <col style="width: 21%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>方案</th>
+      <th style="text-align: right;">带宽
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+      <th style="text-align: right;">制度增益
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></th>
+      <th style="text-align: right;">所需接收功率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math></th>
+      <th style="text-align: right;">发射功率</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>100% AM</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2f_m=16</annotation></semantics></math>
+      MHz</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.2\times10^{-3}</annotation></semantics></math>
+      W</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1200</mn><annotation encoding="application/x-tex">1200</annotation></semantics></math>
+      W</td>
+      </tr>
+      <tr>
+      <td>FM，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>f</mi></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">m_f=5</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>f</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>f</mi><mi>m</mi></msub><mo>≈</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">2(m_f+1)f_m\approx96</annotation></semantics></math>
+      MHz</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msubsup><mi>m</mi><mi>f</mi><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>f</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">3m_f^2(m_f+1)=450</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0667</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.0667\times10^{-5}</annotation></semantics></math>
+      W</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10.67</mn><annotation encoding="application/x-tex">10.67</annotation></semantics></math>
+      W</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>AM 的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+      包含载波与两条边带。FM 的峰值频偏为 40
+      MHz，带宽按卡森公式近似。</p>
+      <p><strong>巧算</strong>　同一输出目标下，功率比
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>T</mi><mo>,</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub><mi>/</mi><msub><mi>S</mi><mrow><mi>T</mi><mo>,</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi></mrow></msub><mi>/</mi><msub><mi>G</mi><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></msub><mi>/</mi><msub><mi>G</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>112.5</mn></mrow><annotation encoding="application/x-tex">S_{T,\mathrm{AM}}/S_{T,\mathrm{FM}}=(B_{\mathrm{AM}}/G_{\mathrm{AM}})/(B_{\mathrm{FM}}/G_{\mathrm{FM}})=112.5</annotation></semantics></math>。FM
+      输入信噪比约
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>13.47</mn><annotation encoding="application/x-tex">13.47</annotation></semantics></math>
+      dB，结果使用教材高信噪比近似。</p>
+      </div>
+      </section>
+      <section id="q5-17" class="level3">
+      <h3>5-17　两级下边带频分复用 ✓</h3>
+      <p><strong>题目</strong>　60 路模拟话音，每路占 0–4
+      kHz（含保护带）。先以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>c</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>112</mn><mo>−</mo><mn>4</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">f_{cn}=112-4n</annotation></semantics></math>
+      kHz（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n=1,\dots,12</annotation></semantics></math>）作下边带调制组成基群。再把
+      5 个基群用下边带调制组为 312–552 kHz
+      的超群。求基群占用范围及宽度，并求第二级载频。</p>
+      <div class="solution">
+      <p>下边带把输入区间
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+      变成
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>f</mi><mi>c</mi></msub><mo>−</mo><mi>b</mi><mo>,</mo><msub><mi>f</mi><mi>c</mi></msub><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[f_c-b,f_c-a]</annotation></semantics></math>。一级载频从
+      108 降到 64 kHz，子带从 [104,108] 排到 [60,64] kHz。基群总区间
+      <strong>60–108 kHz</strong>，宽 <strong>48 kHz</strong>。</p>
+      <p>二级五组依次占
+      [312,360]、[360,408]、[408,456]、[456,504]、[504,552]
+      kHz。每个下边缘等于相应载频减 108，因此载频集合为
+      <strong>420、468、516、564、612 kHz</strong>。</p>
+      <figure>
+      <img src="assets/5-17.png"
+      alt="5-17 的基群和超群带边示意图，单位 kHz" />
+      <figcaption aria-hidden="true">5-17 的基群和超群带边示意图，单位
+      kHz</figcaption>
+      </figure>
+      <p><strong>复核</strong>　二级上边缘等于载频减
+      60，逐个代回最高一组可得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>612</mn><mo>−</mo><mn>60</mn><mo>=</mo><mn>552</mn></mrow><annotation encoding="application/x-tex">612-60=552</annotation></semantics></math>
+      kHz。</p>
+      </div>
+      </section>
+      </section>
+      <section id="chapter-6" class="level2">
+      <h2>第 6 章　数字基带传输</h2>
+      <p>线路编码先数连续零和正常脉冲。频响题先由目标波特率找折叠间隔，判决题先量电平到门限的距离，均衡题先定哪些抽样点要迫零。</p>
+      <section id="q6-7" class="level3">
+      <h3>6-7　逐位画 AMI 和 HDB₃ ✓</h3>
+      <p><strong>题目</strong>　已知信息码序列为
+      <strong>1011000000000101</strong>。求相应的 AMI 和 HDB₃
+      码，并分别画波形。</p>
+      <div class="solution">
+      <p>约定第一个非零脉冲为正。AMI 保留 0，每遇到一个 1，脉冲交替取
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">+A</annotation></semantics></math>
+      和
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">-A</annotation></semantics></math>。</p>
+      <p>HDB₃ 用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>000</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">000V</annotation></semantics></math>
+      或
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mn>00</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">B00V</annotation></semantics></math>
+      替换每组四连零。自上一次
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+      起，若正常非零脉冲数为奇数，用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>000</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">000V</annotation></semantics></math>；若为偶数，用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mn>00</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">B00V</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+      遵循交替极性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+      与它前面的最近一个非零脉冲同极性。码流起点从零计数。</p>
+      <table>
+      <thead>
+      <tr>
+      <th>码元位置</th>
+      <th>1–4</th>
+      <th>5–8</th>
+      <th>9–12</th>
+      <th>13–16</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>信息</td>
+      <td>1 0 1 1</td>
+      <td>0 0 0 0</td>
+      <td>0 0 0 0</td>
+      <td>0 1 0 1</td>
+      </tr>
+      <tr>
+      <td>AMI</td>
+      <td>+ 0 − +</td>
+      <td>0 0 0 0</td>
+      <td>0 0 0 0</td>
+      <td>0 − 0 +</td>
+      </tr>
+      <tr>
+      <td>HDB₃</td>
+      <td>+ 0 − +</td>
+      <td>0 0 0 +V</td>
+      <td>−B 0 0 −V</td>
+      <td>0 + 0 −</td>
+      </tr>
+      </tbody>
+      </table>
+      <figure>
+      <img src="assets/6-7.png"
+      alt="6-7 按 16 个码元对齐绘制的 AMI 和 HDB3 波形，B 和 V 位已标出" />
+      <figcaption aria-hidden="true">6-7 按 16 个码元对齐绘制的 AMI 和
+      HDB3 波形，B 和 V 位已标出</figcaption>
+      </figure>
+      <p><strong>自检</strong>　两个
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+      是第 8、12 位，极性一正一负。把替代节改回四个
+      0，逐位还原原串。首脉冲取负时，整条码的极性可同时取反。</p>
+      </div>
+      </section>
+      <section id="q6-11" class="level3">
+      <h3>6-11　四种频响能否做到零 ISI ✓</h3>
+      <p><strong>题目</strong>　发送滤波器、信道和接收滤波器的总特性是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\omega)</annotation></semantics></math>。以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">2/T_B</annotation></semantics></math>
+      Baud 发送数据，验证图 P6-5
+      的四种频响能否在抽样点实现无码间串扰。</p>
+      <figure>
+      <img src="assets/p6-5.png"
+      alt="原题图 P6-5，依次为窄矩形、宽矩形、三角形和升余弦形" />
+      <figcaption aria-hidden="true">原题图
+      P6-5，依次为窄矩形、宽矩形、三角形和升余弦形</figcaption>
+      </figure>
+      <div class="solution">
+      <p>实际抽样间隔
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><msub><mi>T</mi><mi>B</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T_s=T_B/2</annotation></semantics></math>，所以频谱副本间距
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mn>4</mn><mi>π</mi><mi>/</mi><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Omega_s=2\pi/T_s=4\pi/T_B</annotation></semantics></math>。在主区间
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mo form="prefix">−</mo><msub><mi>Ω</mi><mi>s</mi></msub><mi>/</mi><mn>2</mn><mo>,</mo><msub><mi>Ω</mi><mi>s</mi></msub><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-\Omega_s/2,\Omega_s/2]</annotation></semantics></math>
+      看折叠和
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>k</mi></msub><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo>+</mo><mi>k</mi><msub><mi>Ω</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_kH(\omega+k\Omega_s)</annotation></semantics></math>
+      是否是非零常数。忽略矩形带边的孤立取值。</p>
+      <table>
+      <thead>
+      <tr>
+      <th>图</th>
+      <th style="text-align: right;">支持集半宽</th>
+      <th>折叠和</th>
+      <th>零 ISI</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>(a) 矩形</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>s</mi></msub><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\Omega_s/4</annotation></semantics></math></td>
+      <td>中间为 1，两侧为 0</td>
+      <td>否</td>
+      </tr>
+      <tr>
+      <td>(b) 矩形</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>Ω</mi><mi>s</mi></msub><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3\Omega_s/4</annotation></semantics></math></td>
+      <td>中央为 1，靠两侧为 2</td>
+      <td>否</td>
+      </tr>
+      <tr>
+      <td>(c) 三角形</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ω</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\Omega_s</annotation></semantics></math></td>
+      <td>主谱和最近副本两条斜边互补为 1</td>
+      <td>是</td>
+      </tr>
+      <tr>
+      <td>(d) 升余弦形</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>s</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\Omega_s/2</annotation></semantics></math></td>
+      <td>无重叠，仅一条起伏的曲线</td>
+      <td>否</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><strong>时域复核</strong>　两个矩形的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math>
+      都是 sinc，第一个非零抽样点处的参数分别为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn><mo>,</mo><mn>3</mn><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2,3\pi/2</annotation></semantics></math>，均非零。三角频响的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math>
+      是 sinc 平方，在
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>k</mi><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">t=kT_s</annotation></semantics></math>（整数
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k\ne0</annotation></semantics></math>）为零。对图
+      (d)，带宽恰为奈奎斯特下限，频响需为矩形才能折叠成常数。</p>
+      </div>
+      </section>
+      <section id="q6-12" class="level3">
+      <h3>6-12　从三种传输特性选一个 ☆</h3>
+      <p><strong>题目</strong>　以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">R_B=10^3</annotation></semantics></math>
+      Baud 传输数字基带信号。图 P6-6
+      有三种总传输特性，哪一种较好？简述理由。</p>
+      <figure>
+      <img src="assets/p6-6.png"
+      alt="原题图 P6-6，(a) 宽三角形，(b) 矩形，(c) 窄三角形" />
+      <figcaption aria-hidden="true">原题图 P6-6，(a) 宽三角形，(b)
+      矩形，(c) 窄三角形</figcaption>
+      </figure>
+      <div class="solution">
+      <p>先用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>2000</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\Omega_s=2\pi R_B=2000\pi</annotation></semantics></math>
+      rad/s 判断零 ISI，再比带宽和定时偏差的影响。正频边界分别为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>Ω</mi><mi>s</mi></msub><mo>,</mo><msub><mi>Ω</mi><mi>s</mi></msub><mo>,</mo><msub><mi>Ω</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">2\Omega_s,\Omega_s,\Omega_s</annotation></semantics></math>。</p>
+      <table>
+      <thead>
+      <tr>
+      <th>图</th>
+      <th style="text-align: right;">主区间内的频谱折叠和</th>
+      <th style="text-align: right;">单边基带带宽</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>(a) 宽三角形</td>
+      <td style="text-align: right;">2</td>
+      <td style="text-align: right;">2000 Hz</td>
+      </tr>
+      <tr>
+      <td>(b) 矩形</td>
+      <td style="text-align: right;">2</td>
+      <td style="text-align: right;">1000 Hz</td>
+      </tr>
+      <tr>
+      <td>(c) 窄三角形</td>
+      <td style="text-align: right;">1</td>
+      <td style="text-align: right;">1000 Hz</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>三种均满足零 ISI，主抽样值可用增益归一化。选
+      <strong>(c)</strong>。它和 (b) 同样只用 1000 Hz，且归一化脉冲为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Sa}^2(\pi t/T_s)</annotation></semantics></math>，零点斜率为零，小的定时偏差在非主抽样点只产生二阶误差。(b)
+      的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Sa}(2\pi t/T_s)</annotation></semantics></math>
+      在这些零点有非零斜率。</p>
+      <p><strong>快捷验算</strong>　(a) 的反变换含
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mi>/</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{Sa}^2(2\pi t/T_s)</annotation></semantics></math>。三种波形的非主抽样值都为零，(a)
+      需要的带宽是 (c) 的两倍。</p>
+      </div>
+      </section>
+      <section id="q6-14" class="level3">
+      <h3>6-14　升余弦、四电平和降速 ✓</h3>
+      <p><strong>题目</strong>　总频响幅度是余弦滚降谱，传输四电平基带脉冲。最高无码间串扰的信息速率为
+      2400 bit/s。求 (1)
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">\alpha=0.4</annotation></semantics></math>
+      时带宽和最高频带利用率，(2)
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>
+      时的对应值，(3) 降到 800 bit/s 时有无 ISI。</p>
+      <div class="solution">
+      <p>四电平每码元 2 bit，最高
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>1200</mn></mrow><annotation encoding="application/x-tex">R_B=1200</annotation></semantics></math>
+      Baud。按标准升余弦脉冲及对齐的抽样时钟，单边基带带宽
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>R</mi><mi>B</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B=(1+\alpha)R_B/2</annotation></semantics></math>，利用率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><msub><mi>R</mi><mi>b</mi></msub><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\eta=R_b/B</annotation></semantics></math>。</p>
+      <table>
+      <thead>
+      <tr>
+      <th>滚降系数</th>
+      <th style="text-align: right;">带宽</th>
+      <th style="text-align: right;">最高频带利用率</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.4</mn><annotation encoding="application/x-tex">0.4</annotation></semantics></math></td>
+      <td style="text-align: right;">840 Hz</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>7</mn><mo>≈</mo><mn>2.857</mn></mrow><annotation encoding="application/x-tex">20/7\approx2.857</annotation></semantics></math>
+      bit/(s·Hz)</td>
+      </tr>
+      <tr>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+      <td style="text-align: right;">1200 Hz</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+      bit/(s·Hz)</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>800 bit/s 对应 400 Baud，码元间隔正好变成原来的 3
+      倍。新抽样时刻落在原抽样网格的每第三点，因此仍 <strong>无
+      ISI</strong>。这个论证也适用于保持原脉冲、按整数倍拉长码元间隔的情况。</p>
+      </div>
+      </section>
+      <section id="q6-17" class="level3">
+      <h3>6-17　单极性基带信号的高斯判决 ✓</h3>
+      <p><strong>题目</strong>　单极性二进制基带，0 与 1 等概。接收端发
+      1 时的无噪声抽样电平为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>，发
+      0 时为 0。噪声为零均值高斯，均方根值 0.2 V。求 (1)
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=1</annotation></semantics></math>
+      V 时的误码率，(2) 为使
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>≤</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_e\le10^{-5}</annotation></semantics></math>，最小
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+      为多少。</p>
+      <div class="solution">
+      <p>两个条件分布的方差相同且先验等概，最佳门限
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A/2</annotation></semantics></math>。任一侧电平至门限的距离均为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A/2</annotation></semantics></math>。</p>
+      <ol type="1">
+      <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>σ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>6.2097</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_e=Q(A/(2\sigma))=Q(2.5)\approx6.2097\times10^{-3}</annotation></semantics></math>。</li>
+      <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>4.26489</mn></mrow><annotation encoding="application/x-tex">Q^{-1}(10^{-5})\approx4.26489</annotation></semantics></math>，因此
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.26489</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1.706</mn></mrow><annotation encoding="application/x-tex">A\ge2(0.2)(4.26489)\approx1.706</annotation></semantics></math>
+      V。</li>
+      </ol>
+      <p><strong>复核</strong>　把两个电平同时减
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A/2</annotation></semantics></math>
+      后，判决变成
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>A</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm A/2</annotation></semantics></math>
+      与零比较。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\sigma=0.2</annotation></semantics></math>
+      V，方差是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.04</mn><annotation encoding="application/x-tex">0.04</annotation></semantics></math>
+      V²。</p>
+      </div>
+      </section>
+      <section id="q6-24" class="level3">
+      <h3>6-24　三抽头迫零均衡 ✓</h3>
+      <p><strong>题目</strong>　输入样值依次为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.2</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mo form="prefix">−</mo><mn>0.3</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">x_{-2}=0,\ x_{-1}=0.2,\ x_0=1,\ x_1=-0.3,\ x_2=0.1</annotation></semantics></math>，其余为零。设计三抽头迫零均衡器，求抽头系数并比较均衡前后的峰值失真。</p>
+      <div class="solution">
+      <p>按抽头位置
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=-1,0,1</annotation></semantics></math>
+      定义
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>k</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>c</mi><mi>j</mi></msub><msub><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_k=\sum_j c_jx_{k-j}</annotation></semantics></math>。因果实现可给整体加一码元延迟。令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_{-1}=0,y_0=1,y_1=0</annotation></semantics></math>，
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>c</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>0.2</mn><msub><mi>c</mi><mn>0</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo form="prefix">−</mo><mn>0.3</mn><msub><mi>c</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><mn>0.2</mn><msub><mi>c</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>0.1</mn><msub><mi>c</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>0.3</mn><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+      \begin{aligned}
+      c_{-1}+0.2c_0&amp;=0,\\
+      -0.3c_{-1}+c_0+0.2c_1&amp;=1,\\
+      0.1c_{-1}-0.3c_0+c_1&amp;=0.
+      \end{aligned}
+      </annotation></semantics></math> 第一、三式给
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>0.2</mn><msub><mi>c</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c_{-1}=-0.2c_0</annotation></semantics></math>
+      和
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>0.32</mn><msub><mi>c</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c_1=0.32c_0</annotation></semantics></math>。代入中间式得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mrow><mo form="prefix">−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>c</mi><mn>0</mn></msub><mo>,</mo><msub><mi>c</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo form="prefix">−</mo><mn>50</mn><mo>,</mo><mn>250</mn><mo>,</mo><mn>80</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>281</mn></mrow><annotation encoding="application/x-tex">(c_{-1},c_0,c_1)=(-50,250,80)/281</annotation></semantics></math>。回代全卷积，剩余非零旁抽样为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></msub><mo>=</mo><mo form="prefix">−</mo><mn>10</mn><mi>/</mi><mn>281</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>281</mn><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>y</mi><mn>3</mn></msub><mo>=</mo><mn>8</mn><mi>/</mi><mn>281</mn></mrow><annotation encoding="application/x-tex">y_{-2}=-10/281,\ y_2=1/281,\ y_3=8/281</annotation></semantics></math>。</p>
+      <p>峰值失真按所有非主抽样绝对值之和除以主抽样绝对值。输入为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>+</mo><mn>0.3</mn><mo>+</mo><mn>0.1</mn><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">0.2+0.3+0.1=0.6</annotation></semantics></math>，输出为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>281</mn><mo>=</mo><mn>19</mn><mi>/</mi><mn>281</mn><mo>≈</mo><mn>0.06762</mn></mrow><annotation encoding="application/x-tex">(10+1+8)/281=19/281\approx0.06762</annotation></semantics></math>。两侧最近的样点被消掉，比较峰值失真时仍要计入较远样点。</p>
+      </div>
+      </section>
+      </section>
+      <section id="chapter-7" class="level2">
+      <h2>第 7 章　数字带通传输</h2>
+      <p>画波形先算每码元内有几个载波周期，再规定参考相位。算误码率先找解调器输入端的噪声功率，再选相干、包络或差分接收公式。</p>
+      <section id="q7-2" class="level3">
+      <h3>7-2　2FSK 波形、频谱和解调 ☆</h3>
+      <p><strong>题目</strong>　2FSK 的码元速率为 2000 Baud，1 和 0
+      分别用 6000 Hz、4000 Hz。发送序列为 <strong>1011001</strong>。(1)
+      画时域波形，(2) 画功率谱并求第一谱零点带宽，(3)
+      讨论可用的解调方式。</p>
+      <div class="solution">
+      <ol type="1">
+      <li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">T_s=0.5</annotation></semantics></math>
+      ms。1 每格画 3 个周期，0 每格画 2
+      个周期。取两个同初相的余弦振荡器，均在码元边界回到初相，按比特切换即可。</p>
+      <figure>
+      <img src="assets/7-2-wave.png"
+      alt="7-2 的比特与 2FSK 时域波形，每格分别有 2 或 3 个周期" />
+      <figcaption aria-hidden="true">7-2 的比特与 2FSK
+      时域波形，每格分别有 2 或 3 个周期</figcaption>
+      </figure></li>
+      <li><p>按教材的矩形码元谱示意，随机码流取独立等概。两支谱各画连续的主瓣及旁瓣，在
+      4、6 kHz
+      处各画一条载频谱线，负频镜像。题目的有限序列用于画时域波形。第一谱零点带宽按两个正频主瓣的外边界计算。</p>
+      <figure>
+      <img src="assets/7-2-spectrum.png"
+      alt="7-2 正频 PSD 示意，标出 4 和 6 kHz 谱线，以及 2 和 8 kHz 的外侧主瓣零点" />
+      <figcaption aria-hidden="true">7-2 正频 PSD 示意，标出 4 和 6 kHz
+      谱线，以及 2 和 8 kHz 的外侧主瓣零点</figcaption>
+      </figure>
+      <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub><mo>+</mo><mn>2</mn><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>6000</mn></mrow><annotation encoding="application/x-tex">B=f_1-f_0+2R_B=6000</annotation></semantics></math>
+      Hz。</p></li>
+      <li><p>可用两路载频各自带通、包络检波，再比较两路的抽样值。这样不必恢复绝对相位。若能获得同步参考，可用两路相关器做相干解调，积分后比较。这组频率在一格内都是整数周期，且余弦互乘积分为零，可按正交两支比较。</p></li>
+      </ol>
+      </div>
+      </section>
+      <section id="q7-4" class="level3">
+      <h3>7-4　2PSK 调制、相干解调与不等概功率谱 ✓ ☆</h3>
+      <p><strong>题目</strong>　2PSK 的码元速率为 1200 Baud，载频 2400
+      Hz，数字序列为 <strong>0100110</strong>。(1) 画调制器和波形，(2)
+      采用相干解调画各点波形，(3) 若 0、1 的概率分别为
+      0.6、0.4，求功率谱密度。</p>
+      <div class="solution">
+      <p>取 0 对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo form="prefix">−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">-A</annotation></semantics></math>，1
+      对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">+A</annotation></semantics></math>，每码元恰有两个载波周期。调制与相干解调的信号流向如下。</p>
+      <figure>
+      <img src="assets/7-4-block.png" alt="7-4 调制与相干解调框图" />
+      <figcaption aria-hidden="true">7-4 调制与相干解调框图</figcaption>
+      </figure>
+      <p>收端带通输出在理想无噪声时与发出的 2PSK 波形相同。乘
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\cos(2\pi f_ct)</annotation></semantics></math>
+      得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">a_k[1+\cos(4\pi f_ct)]</annotation></semantics></math>。图上的基带一行表示理想恢复的目标电平；用逐码元积分时，倍频项在整格的积分为零，抽样值为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\pm A</annotation></semantics></math>。</p>
+      <figure>
+      <img src="assets/7-4.png"
+      alt="7-4 从双极性基带到 2PSK、混频产物、基带恢复和判决的对齐波形" />
+      <figcaption aria-hidden="true">7-4 从双极性基带到
+      2PSK、混频产物、基带恢复和判决的对齐波形</figcaption>
+      </figure>
+      <p>设
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>1200</mn></mrow><annotation encoding="application/x-tex">T_s=1/1200</annotation></semantics></math>
+      s。独立符号的均值
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.4</mn><mi>A</mi><mo>−</mo><mn>0.6</mn><mi>A</mi><mo>=</mo><mo form="prefix">−</mo><mn>0.2</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">\mu=0.4A-0.6A=-0.2A</annotation></semantics></math>，方差
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup><mo>=</mo><mn>0.96</mn><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_a^2=A^2-\mu^2=0.96A^2</annotation></semantics></math>。满占空矩形
+      NRZ 的基带功率谱为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>a</mi><mn>2</mn></msubsup><msub><mi>T</mi><mi>s</mi></msub><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msup><mi>μ</mi><mn>2</mn></msup><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_a^2 T_s \mathrm{Sa}^2(\pi f T_s)+\mu^2\delta(f)</annotation></semantics></math>。乘载波后：
+      <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>P</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>0.24</mn><msup><mi>A</mi><mn>2</mn></msup><msub><mi>T</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>S</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>S</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mn>0.01</mn><msup><mi>A</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>S</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">a</mi></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>f</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+      \begin{aligned}
+      P_s(f)={}&amp;0.24A^2T_s [S_0(f-f_c)+S_0(f+f_c)]\\
+      &amp;+0.01A^2[\delta(f-f_c)+\delta(f+f_c)],\\
+      S_0(f)={}&amp;\mathrm{Sa}^2(\pi f T_s).
+      \end{aligned}
+      </annotation></semantics></math>
+      <strong>复核</strong>　连续谱积分为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.48</mn><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0.48A^2</annotation></semantics></math>，两条离散线共
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.02</mn><msup><mi>A</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0.02A^2</annotation></semantics></math>，总功率为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A^2/2</annotation></semantics></math>。回到等概发送时，均值为零，两条离散线消失。交换
+      0/1 的相位映射时，功率谱保持一致。</p>
+      </div>
+      </section>
+      <section id="q7-5" class="level3">
+      <h3>7-5　2DPSK 的边界相位 ✓ ☆</h3>
+      <p><strong>题目</strong>　绝对码为
+      <strong>011010</strong>，码元速率 1200 Baud，载频 1800
+      Hz。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\Delta\varphi</annotation></semantics></math>
+      定义为后一码元的<strong>起始相位</strong>减前一码元的<strong>结束相位</strong>。画两种编码：(1)
+      0 对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0^\circ</annotation></semantics></math>、1
+      对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math>，(2)
+      0 对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>270</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">270^\circ</annotation></semantics></math>、1
+      对应
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>。</p>
+      <div class="solution">
+      <p>每码元有
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1800</mn><mi>/</mi><mn>1200</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">1800/1200=1.5</annotation></semantics></math>
+      个周期，相位推进
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>540</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">540^\circ</annotation></semantics></math>。记本格起始相位为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\phi_k</annotation></semantics></math>，则上一格结束相位是
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mn>540</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\phi_{k-1}+540^\circ</annotation></semantics></math>。所以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ϕ</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mn>540</mn><mo>∘</mo></msup><mo>+</mo><mi>Δ</mi><msub><mi>φ</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><msup><mn>360</mn><mo>∘</mo></msup></mrow></mrow><annotation encoding="application/x-tex">\phi_k=(\phi_{k-1}+540^\circ+\Delta\varphi_k)\bmod360^\circ</annotation></semantics></math>。用局部时间
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">0\le u&lt;T_s</annotation></semantics></math>
+      画
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>u</mi><mo>+</mo><msub><mi>ϕ</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A\cos(2\pi f_cu+\phi_k)</annotation></semantics></math>。</p>
+      <p>两种规则都取首格起始相位
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0^\circ</annotation></semantics></math>。对应的参考码元结束相位，(1)
+      取
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0^\circ</annotation></semantics></math>，(2)
+      取
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>。</p>
+      <table>
+      <thead>
+      <tr>
+      <th>输入</th>
+      <th style="text-align: right;">0</th>
+      <th style="text-align: right;">1</th>
+      <th style="text-align: right;">1</th>
+      <th style="text-align: right;">0</th>
+      <th style="text-align: right;">1</th>
+      <th style="text-align: right;">0</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>(1) 跳变
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>φ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\varphi_k</annotation></semantics></math></td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">0°</td>
+      </tr>
+      <tr>
+      <td>(1) 起始
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\phi_k</annotation></semantics></math></td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">0°</td>
+      </tr>
+      <tr>
+      <td>(2) 跳变
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>φ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\varphi_k</annotation></semantics></math></td>
+      <td style="text-align: right;">270°</td>
+      <td style="text-align: right;">90°</td>
+      <td style="text-align: right;">90°</td>
+      <td style="text-align: right;">270°</td>
+      <td style="text-align: right;">90°</td>
+      <td style="text-align: right;">270°</td>
+      </tr>
+      <tr>
+      <td>(2) 起始
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ϕ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\phi_k</annotation></semantics></math></td>
+      <td style="text-align: right;">0°</td>
+      <td style="text-align: right;">270°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">270°</td>
+      <td style="text-align: right;">180°</td>
+      <td style="text-align: right;">270°</td>
+      </tr>
+      </tbody>
+      </table>
+      <figure>
+      <img src="assets/7-5.png"
+      alt="7-5 的两种 2DPSK 调制波形，每个码元内按其起始相位绘制 1.5 个周期" />
+      <figcaption aria-hidden="true">7-5 的两种 2DPSK
+      调制波形，每个码元内按其起始相位绘制 1.5 个周期</figcaption>
+      </figure>
+      <p><strong>巧解</strong>　也可用全局载波，把相位补偿写成
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>ϕ</mi><mi>k</mi></msub><mo>−</mo><msup><mn>540</mn><mo>∘</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\psi_k=\phi_k-540^\circ(k-1)</annotation></semantics></math>。这时只需按题给的
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\Delta\varphi</annotation></semantics></math>
+      累加，最后回算每格的局部起始相位来画图。</p>
+      </div>
+      </section>
+      <section id="q7-9" class="level3">
+      <h3>7-9　七种二进制接收组合的误码率 ✓ ☆</h3>
+      <p><strong>题目</strong>　码元速率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">R_B=2\times10^6</annotation></semantics></math>
+      Baud，AWGN 单边 PSD 为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>15</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n_0=4\times10^{-15}</annotation></semantics></math>
+      W/Hz，解调器输入信号峰值振幅
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>800</mn><mspace width="0.167em"></mspace><mi>μ</mi></mrow><annotation encoding="application/x-tex">a=800\,\mu</annotation></semantics></math>V。计算并比较
+      (1) 非相干接收 2ASK、2FSK、2DPSK，(2) 相干接收
+      2ASK、2FSK、2PSK、2DPSK。</p>
+      <div class="solution">
+      <p>采用课件中矩形码元、等概发码和每个判决支路
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>2</mn><msub><mi>R</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">B=2R_B</annotation></semantics></math>
+      的口径，2FSK
+      使用单支路带宽。按单位阻抗，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi><mo>=</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma_n^2=n_0B=1.6\times10^{-8}</annotation></semantics></math>
+      W，发 1 时功率
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">a^2/2=3.2\times10^{-7}</annotation></semantics></math>
+      W。因此
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msubsup><mi>σ</mi><mi>n</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">r=a^2/(2\sigma_n^2)=20</annotation></semantics></math>。下表令
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>r</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=\tfrac12\operatorname{erfc}(\sqrt r)</annotation></semantics></math>。</p>
+      <table>
+      <colgroup>
+      <col style="width: 23%" />
+      <col style="width: 23%" />
+      <col style="width: 23%" />
+      <col style="width: 30%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>接收</th>
+      <th>调制</th>
+      <th>误码率公式</th>
+      <th style="text-align: right;">数值</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>包络</td>
+      <td>2ASK（OOK）</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>r</mi><mi>/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\tfrac12 e^{-r/4}</annotation></semantics></math>，大信噪比简式</td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.3690</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.3690\times10^{-3}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>包络</td>
+      <td>正交 2FSK</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>r</mi><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\tfrac12 e^{-r/2}</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2700</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.2700\times10^{-5}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>差分相干</td>
+      <td>2DPSK</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\tfrac12 e^{-r}</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0306</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.0306\times10^{-9}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>相干</td>
+      <td>2ASK（OOK）</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mi>r</mi><mi>/</mi><mn>4</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac12\operatorname{erfc}(\sqrt{r/4})</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.8270</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7.8270\times10^{-4}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>相干</td>
+      <td>正交 2FSK</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mi>r</mi><mi>/</mi><mn>2</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac12\operatorname{erfc}(\sqrt{r/2})</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.8721</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.8721\times10^{-6}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>相干</td>
+      <td>2PSK</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.2698</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.2698\times10^{-10}</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>相干后反变换</td>
+      <td>2DPSK</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2q(1-q)</annotation></semantics></math></td>
+      <td
+      style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5396</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.5396\times10^{-10}</annotation></semantics></math></td>
+      </tr>
+      </tbody>
+      </table>
+      <p>题目把直接比较相邻码元、无需绝对相位参考的 2DPSK
+      接收归入“非相干”一组，课件称为差分相干。相干后反变换时，相邻两个相位判决恰错一个才会得到错比特，所以用
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2q(1-q)</annotation></semantics></math>。</p>
+      <p>课件 PDF 第 61 页的 OOK 包络近似式还保留
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mi>r</mi><mi>/</mi><mn>4</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac14\operatorname{erfc}(\sqrt{r/4})</annotation></semantics></math>
+      一项，代入得
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.7603</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.7603\times10^{-3}</annotation></semantics></math>。表中使用第
+      62
+      页的高信噪比归纳式，两种近似的排序一致。按题目的分组，非相干组的误码率从低到高为
+      2DPSK、2FSK、2ASK。相干组从低到高为 2PSK、2DPSK、2FSK、2ASK。</p>
+      </div>
+      </section>
+      <section id="q7-12" class="level3">
+      <h3>7-12　先扣信道损耗再算误码率 ☆</h3>
+      <p><strong>题目</strong>　发送数字 1 时信号功率 1 kW，信道损耗 60
+      dB。接收解调器输入噪声功率为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>
+      W。求包络检波 OOK 和相干 2PSK 的误码率。</p>
+      <div class="solution">
+      <p>信号功率从 1000 W 衰减到
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>6</mn></mrow></msup><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1000\times10^{-6}=10^{-3}</annotation></semantics></math>
+      W，所以
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>3</mn></mrow></msup><mi>/</mi><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>4</mn></mrow></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">r=10^{-3}/10^{-4}=10</annotation></semantics></math>（10
+      dB）。题面已给观察点处的噪声功率，可以直接代入。</p>
+      <ul>
+      <li>OOK 包络检波。按课件归纳式
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mn>10</mn><mi>/</mi><mn>4</mn></mrow></msup><mo>≈</mo><mn>4.1042</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\tfrac12e^{-10/4}\approx4.1042\times10^{-2}</annotation></semantics></math>。课件第
+      61 页若同时保留
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mrow><mn>10</mn><mi>/</mi><mn>4</mn></mrow></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tfrac14\operatorname{erfc}(\sqrt{10/4})</annotation></semantics></math>，结果约为
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.7379</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.7379\times10^{-2}</annotation></semantics></math>。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">r=10</annotation></semantics></math>
+      时两者已有可见差别，作答时注明所用近似。</li>
+      <li>2PSK
+      相干。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>e</mi></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>erfc</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>10</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mn>20</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>3.8721</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix">−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P_e=\tfrac12\operatorname{erfc}(\sqrt{10})=Q(\sqrt{20})\approx3.8721\times10^{-6}</annotation></semantics></math>。</li>
+      </ul>
+      <p><strong>dB 复核</strong>　1000 W 是 30 dBW，扣 60 dB 得 −30
+      dBW。噪声为 −40 dBW，相差 10 dB。这个信噪比按发 1
+      的接收功率定义。</p>
+      </div>
+      </section>
+      </section>
+      <section id="methods" class="level2">
+      <h2>解题流程速查</h2>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr>
+      <th>看到的条件</th>
+      <th>先写的一步</th>
+      <th>最后核对</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>每个符号的概率和发送速率</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mo form="prefix">−</mo><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mo>log</mo><mn>2</mn></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">H=-\sum p_i\log_2p_i</annotation></semantics></math></td>
+      <td>等概时达到
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">\log_2M</annotation></semantics></math>。时间乘的是符号个数</td>
+      </tr>
+      <tr>
+      <td>平稳噪声过 LTI</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msub><mi>P</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_o(f)=|H(f)|^2P_i(f)</annotation></semantics></math></td>
+      <td>谱面积
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mspace width="0.222em"></mspace><msub><mi>R</mi><mi>o</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">=\ R_o(0)</annotation></semantics></math>。双边噪声高度
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n_0/2</annotation></semantics></math></td>
+      </tr>
+      <tr>
+      <td>后验概率或信道容量</td>
+      <td>分清
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(X|Y)</annotation></semantics></math>
+      和
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(Y|X)</annotation></semantics></math></td>
+      <td>容量需固定正向信道；换算 bit/s 时检查使用次数</td>
+      </tr>
+      <tr>
+      <td>已给 FM 瞬时频率</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>π</mi><mo>∫</mo><msub><mi>f</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msub><mi>ϕ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi(t)=2\pi\int f_i(t)\,dt+\phi_0</annotation></semantics></math></td>
+      <td>对相位求导还原 Hz，再用卡森带宽</td>
+      </tr>
+      <tr>
+      <td>给
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\omega)</annotation></semantics></math>
+      和目标码元速率</td>
+      <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Ω</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>R</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">\Omega_s=2\pi R_B</annotation></semantics></math>，把副本相加</td>
+      <td>折叠和是非零常数，等价于
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h(kT_s)=0</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k\ne0</annotation></semantics></math>）</td>
+      </tr>
+      <tr>
+      <td>三抽头迫零</td>
+      <td>令两侧近邻为零、中央为 1</td>
+      <td>卷积全序列计算峰值失真，远旁瓣也计入</td>
+      </tr>
+      <tr>
+      <td>2DPSK 在码元边界跳变</td>
+      <td>前一格起相
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mspace width="0.167em"></mspace><msup><mn>360</mn><mo>∘</mo></msup><msub><mi>f</mi><mi>c</mi></msub><msub><mi>T</mi><mi>s</mi></msub><mo>+</mo><mi>Δ</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">+\,360^\circ f_cT_s+\Delta\varphi</annotation></semantics></math></td>
+      <td>按题目的起止相位定义逐格核对</td>
+      </tr>
+      <tr>
+      <td>给解调器输入振幅与 PSD</td>
+      <td>先求
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mi>B</mi></mrow><annotation encoding="application/x-tex">n_0B</annotation></semantics></math>，再求输入信噪比
+      <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+      <td>2FSK 用判决支路带宽，2DPSK 确认接收路线</td>
+      </tr>
+      </tbody>
+      </table>
+      </section>
+    </main>
+  </div>
+  <footer class="shell"><a href="#top">回到顶部</a></footer>
+  <script>
+    const solutions = [...document.querySelectorAll(".solution")].map(content => {
+      const detail = document.createElement("details");
+      detail.className = "answer";
+      const summary = document.createElement("summary");
+      summary.textContent = "查看解答";
+      content.before(detail);
+      detail.append(summary, content);
+      return detail;
+    });
+    if (solutions.length) {
+      const toggle = document.getElementById("answers");
+      const update = () => {
+        toggle.textContent = solutions.every(answer => answer.open)
+          ? "收起全部解答" : "展开全部解答";
+      };
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        const open = !solutions.every(answer => answer.open);
+        for (const answer of solutions) answer.open = open;
+        update();
+      });
+      for (const answer of solutions) answer.addEventListener("toggle", update);
+      let printState;
+      window.addEventListener("beforeprint", () => {
+        printState ??= solutions.map(answer => answer.open);
+        for (const answer of solutions) answer.open = true;
+      });
+      window.addEventListener("afterprint", () => {
+        if (!printState) return;
+        solutions.forEach((answer, index) => { answer.open = printState[index]; });
+        printState = undefined;
+      });
+    }
+  </script>
+</body>
+</html>
